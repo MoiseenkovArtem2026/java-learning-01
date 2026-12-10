@@ -53,7 +53,7 @@ class RobotTest {
     void SetterTest(){
         TemperatureSensor newSensor = new TemperatureSensor(66.6);
         battery.setSensor(newSensor);
-        sensor.setSensor(99.9);
+        newSensor.setSensor(99.9);
 
         assertEquals(66.6, battery.getSensor().getSensor());
     }
