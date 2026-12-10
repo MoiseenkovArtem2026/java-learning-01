@@ -16,7 +16,7 @@ class RobotTest {
     }
 
     @Test
-    //
+    //Тест проверяет защиту от прямого изменения исходного экземпляра и независимость вложенного sensor
     void RobotMutabilityTest (){
         battery.setModel("Li-ion");
         battery.setVoltage(36.0);
@@ -31,15 +31,7 @@ class RobotTest {
     }
 
     @Test
-    //
-    void DeepCopyTest (){
-        sensor.setSensor(44.2);
-
-        assertEquals(22.3,robot.getBattery().getSensor().getSensor());
-    }
-
-    @Test
-    //
+    //Тест проверяет что изменение копии не затрагивает оригинал
     void GetterTest(){
         Battery leaked = robot.getBattery();
         leaked.setCapacity(2000);
@@ -50,19 +42,19 @@ class RobotTest {
     }
 
     @Test
-    //
+    //Тест проверяет что два вызова getter вернут разные объекты
     void NotSameGetter(){
         assertNotSame(robot.getBattery(),robot.getBattery());
         assertNotSame(robot.getBattery().getSensor(),robot.getBattery().getSensor());
     }
 
     @Test
-    //
-    void Mutability_InSetSensor(){
-        TemperatureSensor secondSensor = new TemperatureSensor(12.3);
-        Battery secondBattery = new Battery("li-ion",6.7,67000,secondSensor);
-        secondBattery.getSensor().setSensor(34.5);
+    //Тест проверяет что батарея защищена то изменнений сенсора
+    void SetterTest(){
+        TemperatureSensor newSensor = new TemperatureSensor(66.6);
+        battery.setSensor(newSensor);
+        sensor.setSensor(99.9);
 
-        assertEquals(12.3, secondBattery.getSensor().getSensor());
+        assertEquals(66.6, battery.getSensor().getSensor());
     }
 }
